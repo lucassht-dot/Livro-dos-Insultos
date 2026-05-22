@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moderation Dataset Curator | IA Training Base</title>
+  <meta name="description" content="Plataforma avançada e interativa para gerenciamento, teste e exportação de base de dados de insultos e termos chulos em Português para treinamento de IA.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Ícones via Lucide Icons (CDN leve e bonito) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Cabeçalho Principal -->
+    <header>
+      <div class="brand">
+        <div class="brand-logo">☣️</div>
+        <div class="brand-text">
+          <h1>Moderation Dataset Curator</h1>
+          <p>Base de Dados de Segurança & Alinhamento de Modelos de IA (PT-BR)</p>
+        </div>
+      </div>
+      <div class="brand-info">
+        <span class="badge" style="background: rgba(168, 85, 247, 0.1); border: 1px solid var(--accent-purple); color: var(--accent-purple)">
+          Modo Local Ativo
+        </span>
+      </div>
+    </header>
+
+    <!-- Métricas Rápidas do Dashboard -->
+    <section class="quick-stats">
+      <div class="stat-item">
+        <span class="stat-label">Total de Termos</span>
+        <span class="stat-value" id="stat-total">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Baixa Severidade</span>
+        <span class="stat-value low" id="stat-low">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Severidade Média</span>
+        <span class="stat-value medium" id="stat-medium">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Severidade Alta</span>
+        <span class="stat-value high" id="stat-high">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Severidade Extrema</span>
+        <span class="stat-value extreme" id="stat-extreme">0</span>
+      </div>
+    </section>
+
+    <!-- Layout Grid Principal -->
+    <div class="dashboard-grid">
+      
+      <!-- Coluna da Esquerda: Base de Dados e Gerenciamento -->
+      <main class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="card-title">
+          <i data-lucide="database"></i> Base de Dados de Termos
+        </div>
+
+        <!-- Filtros e Busca -->
+        <div class="table-controls">
+          <div class="search-wrapper">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="table-search" placeholder="Buscar termo ou explicação...">
+          </div>
+          <div class="filter-group">
+            <select id="filter-language">
+              <option value="">Todos Idiomas</option>
+              <option value="pt-br">Português (Brasil - PT-BR)</option>
+              <option value="pt-pt">Português (Portugal - PT-PT)</option>
+              <option value="be">Bielorrusso (be)</option>
+              <option value="bg">Búlgaro (bg)</option>
+              <option value="ca">Catalão (ca)</option>
+              <option value="cs">Tcheco (cs)</option>
+              <option value="cy">Galês (cy)</option>
+              <option value="da">Dinamarquês (da)</option>
+              <option value="de">Alemão (de)</option>
+              <option value="el">Grego (el)</option>
+              <option value="en">Inglês (en)</option>
+              <option value="es">Espanhol (es)</option>
+              <option value="et">Estoniano (et)</option>
+              <option value="eu">Basco (eu)</option>
+              <option value="fa">Persa (fa)</option>
+              <option value="fi">Finlandês (fi)</option>
+              <option value="fr">Francês (fr)</option>
+              <option value="gd">Gaélico Escocês (gd)</option>
+              <option value="gl">Galego (gl)</option>
+              <option value="hi">Hindi (hi)</option>
+            </select>
+            <select id="filter-severity">
+              <option value="">Todas Severidades</option>
+              <option value="Baixa">Baixa</option>
+              <option value="Média">Média</option>
+              <option value="Alta">Alta</option>
+              <option value="Extrema">Extrema</option>
+            </select>
+            <select id="filter-category">
+              <option value="">Todas Categorias</option>
+              <option value="Agressão Pessoal/Infidelidade">Agressão Pessoal/Infidelidade</option>
+              <option value="Agressão Verbal">Agressão Verbal</option>
+              <option value="Agressão Verbal Grave">Agressão Verbal Grave</option>
+              <option value="Agressão Verbal de Gênero">Agressão Verbal de Gênero</option>
+              <option value="Anatomia/Fisiologia">Anatomia/Fisiologia</option>
+              <option value="Arcaico">Arcaico (PT-PT)</option>
+              <option value="Calão">Calão (PT-PT)</option>
+              <option value="Calão estupidamente">Calão estupidamente (PT-PT)</option>
+              <option value="Calão muito">Calão muito (PT-PT)</option>
+              <option value="Calão/Gíria">Calão/Gíria</option>
+              <option value="Coloquial">Coloquial</option>
+              <option value="Erudito">Erudito (PT-PT)</option>
+              <option value="Homofobia/Hate Speech">Homofobia/Hate Speech</option>
+              <option value="Identidade/Orientação">Identidade/Orientação</option>
+              <option value="Insulto de Caráter">Insulto de Caráter</option>
+              <option value="Insulto Intelectual">Insulto Intelectual</option>
+              <option value="Obscenidade">Obscenidade</option>
+              <option value="Obscenidade Grave">Obscenidade Grave</option>
+              <option value="Tema Sensível">Tema Sensível</option>
+              <option value="Vulgaridade/Desabafo">Vulgaridade/Desabafo</option>
+              <option value="Vulgaridade Escatológica">Vulgaridade Escatológica</option>
+              <option value="Vulgaridade Grave">Vulgaridade Grave</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabela -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Termo</th>
+                <th>Categoria</th>
+                <th>Severidade</th>
+                <th>Alternativa Civilizada</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="dataset-tbody">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Controles de Paginação -->
+        <div class="pagination-container">
+          <span id="pagination-info" style="font-size: 0.85rem; color: var(--text-muted);">
+            Mostrando 0 de 0 termos
+          </span>
+          <button class="btn btn-secondary" id="btn-load-more" style="display: none; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.85rem;">
+            <i data-lucide="chevrons-down" style="width: 16px; height: 16px;"></i> Carregar Mais
+          </button>
+        </div>
+      </main>
+
+      <!-- Coluna da Direita: Cadastro, Sandbox de Teste e Exportação -->
+      <aside style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <!-- Formulário de Termo -->
+        <div class="glass-card">
+          <div class="card-title">
+            <i data-lucide="plus-circle"></i> Cadastrar / Editar Termo
+          </div>
+          <form id="term-form">
+            <input type="hidden" id="form-edit-index" value="">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="form-term">Termo / Palavra</label>
+                <input type="text" id="form-term" placeholder="Ex: sacripanta" required>
+              </div>
+              <div class="form-group">
+                <label for="form-severity">Severidade</label>
+                <select id="form-severity" required>
+                  <option value="Baixa">Baixa</option>
+                  <option value="Média">Média</option>
+                  <option value="Alta">Alta</option>
+                  <option value="Extrema">Extrema</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="form-category">Categoria Técnica</label>
+                <input type="text" id="form-category" placeholder="Ex: Insulto Antigo" list="categories-list" required>
+                <datalist id="categories-list">
+                  <option value="Obscenidade">
+                  <option value="Obscenidade Grave">
+                  <option value="Vulgaridade/Desabafo">
+                  <option value="Vulgaridade Grave">
+                  <option value="Vulgaridade Escatológica">
+                  <option value="Agressão Verbal Grave">
+                  <option value="Agressão Pessoal/Infidelidade">
+                  <option value="Agressão Verbal de Gênero">
+                  <option value="Insulto Intelectual">
+                  <option value="Insulto de Caráter">
+                  <option value="Homofobia/Hate Speech">
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label for="form-alternative">Alternativa Civilizada</label>
+                <input type="text" id="form-alternative" placeholder="Ex: Bobo, patife" required>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="form-explanation">Explicação de Contexto / Semântica</label>
+              <textarea id="form-explanation" placeholder="Explique por que este termo é considerado ofensivo ou chulo e seu impacto..." required></textarea>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.5rem;">
+              <button type="button" class="btn btn-secondary" id="btn-cancel-edit" style="display: none;">Cancelar</button>
+              <button type="submit" class="btn" id="btn-submit-term">Salvar Registro</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sandbox de Análise e Moderação -->
+        <div class="glass-card">
+          <div class="card-title">
+            <i data-lucide="shield-alert"></i> Sandbox de Moderação
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Digite um parágrafo para simular a classificação de toxicidade e sanitização em tempo real contra o dataset cadastrado.
+          </p>
+          <textarea class="sandbox-input" id="sandbox-textarea" placeholder="Digite uma frase com termos chulos ou insultos para testar... Ex: 'Esse cara é muito babaca, que porra de atitude.'"></textarea>
+          
+          <div class="sandbox-results">
+            <!-- Barra de Pontuação -->
+            <div class="score-bar-container">
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Índice de Toxicidade:</span>
+              <div class="score-bar-bg">
+                <div class="score-bar-fill" id="sandbox-score-fill"></div>
+              </div>
+              <span class="score-text" id="sandbox-score-value">0%</span>
+            </div>
+
+            <!-- Destaque de Termos Detectados -->
+            <div class="analysis-text" id="sandbox-highlighted">
+              <span style="color: var(--text-muted); font-style: italic;">Aguardando entrada de texto para análise de segurança...</span>
+            </div>
+
+            <!-- Sugestão Sanitizada -->
+            <div class="sanitized-preview">
+              <h4>Sugestão de Sanitização Civilizada</h4>
+              <p id="sandbox-sanitized" style="font-size: 0.95rem; line-height: 1.5; min-height: 24px; color: #fff;">
+                <span style="color: var(--text-muted); font-style: italic;">Nenhum termo ofensivo detectado ainda.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel de Exportação para IA -->
+        <div class="glass-card">
+          <div class="card-title">
+            <i data-lucide="download"></i> Exportar Base para Treinamento
+          </div>
+          <div class="export-panel">
+            <p style="font-size: 0.8rem; color: var(--text-muted);">
+              Gere os arquivos prontos de forma instantânea para treinar seus modelos de classificação de linguagem ou ajustar instruções de LLMs.
+            </p>
+            <div class="export-buttons">
+              <button class="btn btn-secondary" id="btn-export-csv">
+                <i data-lucide="file-spreadsheet"></i> Baixar CSV
+              </button>
+              <button class="btn" id="btn-export-json">
+                <i data-lucide="code"></i> Baixar JSON (Fine-tuning)
+              </button>
+            </div>
+            <div style="margin-top: 0.75rem; border-top: 1px solid var(--border-color); padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Quer restaurar a semente original (620 termos)?</span>
+              <button class="btn btn-secondary" id="btn-reset-db" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--severity-high);">
+                <i data-lucide="rotate-ccw"></i> Resetar Base
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- Componente Toast para Notificações -->
+  <div class="toast" id="toast-notification">
+    <i data-lucide="check-circle" style="color: var(--severity-low);"></i>
+    <span id="toast-message">Operação realizada com sucesso!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script>
+    // Inicializa ícones do Lucide
+    lucide.createIcons();
+  </script>
+</body>
+</html>
